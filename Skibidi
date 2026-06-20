@@ -1,0 +1,58 @@
+    local Players = game:GetService("Players")
+    local UserInputService = game:GetService("UserInputService")
+    local VirtualInput = game:GetService("VirtualInputManager")
+    local VirtualUser = game:GetService("VirtualUser")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local Workspace = game:GetService("Workspace")
+    local RunService = game:GetService("RunService")
+    local TweenService = game:GetService("TweenService")
+
+    local Player = Players.LocalPlayer
+    local isMobile = UserInputService.TouchEnabled
+    local screenSize = workspace.CurrentCamera.ViewportSize
+    local iSmallScreen = screenSize. X < 900 or screenSize.Y < 600 or isMobile
+  
+    local AutoBringfruit = True
+    local NameFruit = {
+      "phoenix Fruit","magma Fruit","dark Fruit","Buddha Fruit"
+    }
+   task.spawn(function()
+    while true do
+        task.wait(2)
+        if not AutoHakiEnabled then continue end
+   local function StartSpectate(playerName)
+       local target = Players:FindFirstChild(playerName)
+       if not target or not target.Character then
+            Fluent:Notify({ Title = "Spectator", Content = "Player not found!", Duration = 2 })
+            return false
+       end
+       local hum = target.Character:FindFirstChildOfClass("Humanoid")
+       if not hum then
+            Fluent:Notify({ Title = "Spectator", Content = "No humanoid!", Duration = 2 })
+            return false
+       end
+       Spectating = true
+       CurrentSpectatePlayer = target
+       
+       local windowSize = UDim2.fromOffset(450, 550)
+           Title = "SON HUB V3.5",
+           SubTitle = "Made by SonDepTrai",
+           TabWidth = tabWidth,
+           Size = windowSize,
+           Acrylic = false,
+           Theme = "RGB",
+             
+       local FarmTab = Window:AddTab({ Title = "Farm", Icon = "solar/leaf-bold" })
+       ConfigFarmTab:AddDivider()
+
+       HakiSection:AddToggle("AutoHaki", {
+           Title = "Auto Haki ON/OFF",
+         Default = false,
+         AutoHakiEnabled = v
+       end,
+       ) }
+       
+       Fluent:Notify({ Title = "SON HUB V3.5", Content = "Loaded Successfully!", Duration = 3 }) 
+       task.wait(0.1)
+       Window:SelectTab(1)
+
